@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İkra & Münür Nişan Davetiyesi</title>
+    <!-- Google Fonts üzerinden şık yazı tipleri -->
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Georgia&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Genel Sayfa Ayarları */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #f5ebe6;
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Arka Planda Gizli Ses Dosyası */
+        audio {
+            display: none;
+        }
+
+        /* -----------------------------------------
+           BÖLÜM 1: GİRİŞ EKRANI (ZARF VE BUTON)
+           ----------------------------------------- */
+        .intro-section {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #f0e4e0;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* 3D Zarf Konteyneri */
+        .envelope-wrapper {
+            position: relative;
+            width: 280px;
+            height: 180px;
+            background-color: #e6dedc;
+            box-shadow: 0px 15px 35px rgba(0,0,0,0.1);
+            border-radius: 0 0 8px 8px;
+            margin-bottom: 50px;
+            transition: transform 0.6s ease;
+        }
+
+        .top-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            border-top: 105px solid #dcd2cf;
+            transform-origin: top;
+            transition: transform 0.6s ease-in-out;
+            z-index: 4;
+        }
+
+        .front-flaps {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 140px solid #eae2e0;
+            border-right: 140px solid #eae2e0;
+            border-bottom: 95px solid #e1d8d5;
+            border-radius: 0 0 8px 8px;
+            z-index: 3;
+        }
+
+        .back-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #dcd2cf;
+            border-radius: 0 0 8px 8px;
+            z-index: 1;
+        }
+
+        /* Zarfın İçindeki Mektup Kartı */
+        .letter {
+            position: absolute;
+            bottom: 10px;
+            left: 15px;
+            width: 250px;
+            height: 150px;
+            background-color: #fff;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.05);
+            border-radius: 4px;
+            z-index: 2;
+            transition: transform 0.7s ease-in-out 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px double #bfa5a4;
+        }
+
+        .letter-title {
+            font-family: 'Alex Brush', cursive;
+            font-size: 32px;
+            color: #7a706f;
+            margin: 0 0 5px 0;
+        }
+
+        .letter-text {
+            font-family: 'Georgia', serif;
+            font-size: 13px;
+            color: #bfa5a4;
+            margin: 0;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        /* Tetikleyici Sihirli Buton */
+        .open-btn {
+            background-color: #bfa5a4;
+            color: white;
+            padding: 15px 45px;
+            font-size: 18px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0px 6px 20px rgba(0,0,0,0.12);
+            font-family: 'Georgia', serif;
+            transition: 0.4s ease;
+            letter-spacing: 1px;
+        }
+
+        .open-btn:hover {
+            background-color: #aa908f;
+            transform: translateY(-2px);
+        }
+
+        /* ANIMASYON AKTİF HALE GELDİĞİNDE */
+        .envelope-wrapper.open .top-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-wrapper.open .letter {
+            transform: translateY(-90px);
+            z-index: 5;
+        }
+
+        .envelope-wrapper.open {
+            transform: translateY(40px);
+        }
+
+        /* -----------------------------------------
+           BÖLÜM 2: ASIL DAVETİYE ALANI (İÇERİK)
+           ----------------------------------------- */
+        .invitation-section {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 60px 20px;
+            box-sizing: border-box;
+            background: linear-gradient(to bottom, #f5ebe6, #fff);
+            text-align: center;
+        }
+
+        /* Çift İllüstrasyonu Görsel Alanı */
+        .couple-img {
+            width: 100%;
+            max-width: 450px;
+            border-radius: 20px;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            border: 8px solid white;
+        }
+
+        .names {
+            font-family: 'Alex Brush', cursive;
+            font-size: 64px;
+            color: #635352;
+            margin: 10px 0;
+        }
+
+        .invitation-text {
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-size: 18px;
+            color: #8a7877;
+            max-width: 500px;
+            line-height: 1.8;
+            margin: 20px auto 40px auto;
+        }
+
+        /* Geri Sayım Sayacı Tasarımı */
+        .countdown-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .countdown-box {
+            background-color: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            min-width: 65px;
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.04);
+            border: 1px solid #eee;
+        }
+
+        .countdown-number {
+            font-size: 26px;
+            font-weight: 500;
+            color: #bfa5a4;
+            display: block;
+        }
+
+        .countdown-label {
+            font-size: 11px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+            display: block;
+        }
+
+        /* Detaylar Kartı (Tarih, Saat) */
+        .details-card {
+            background-color: rgba(255,255,255,0.8);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px double #bfa5a4;
+            max-width: 400px;
+            width: 100%;
+            margin-bottom: 40px;
+            box-sizing: border-box;
+        }
+
+        .details-title {
+            font-family: 'Georgia', serif;
+            font-size: 22px;
+            color: #635352;
+            margin-top: 0;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #e6dedc;
+            padding-bottom: 10px;
+        }
+
+        .details-p {
+            font-size: 16px;
+            color: #7a706f;
+            margin: 10px 0;
+            letter-spacing: 0.5px;
+        }
+
+        /* Yol Tarifi Butonu */
+        .map-btn {
+            background-color: transparent;
+            color: #bfa5a4;
+            border: 2px solid #bfa5a4;
+            padding: 13px 35px;
+            font-size: 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .map-btn:hover {
+            background-color: #bfa5a4;
+            color: white;
+            box-shadow: 0px 4px 15px rgba(191,165,164,0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Arka Planda Çalışacak Ses Dosyası (Senin Drive Müziğin) -->
+    <audio id="myMusic" loop preload="auto">
+        <source src="https://docs.google.com/uc?export=download&id=1kg-sHdbethF9umcEDm4ssXL-b8aoUEdu" type="audio/mp3">
+    </audio>
+
+    <!-- =========================================
+         BÖLÜM 1: ZARF AÇILIŞ ALANI
+         ========================================= -->
+    <div class="intro-section" id="introPage">
+        <div class="envelope-wrapper" id="envelope">
+            <div class="back-flap"></div>
+            <div class="letter">
+                <p class="letter-title">İkra & Münür</p>
+                <p class="letter-text">Nişanımıza Davetlisiniz</p>
+            </div>
+            <div class="front-flaps"></div>
+            <div class="top-flap"></div>
+        </div>
+        
+        <button class="open-btn" id="openBtn" onclick="startEverything()">✉️ Davetiyeyi Aç</button>
+    </div>
+
+    <!-- =========================================
+         BÖLÜM 2: ASIL DAVETİYE İÇERİĞİ
+         ========================================= -->
+    <div class="invitation-section" id="detailsPage">
+        <!-- Gönderdiğin Harika Çift İllüstrasyonu -->
+        <img src="https://lh3.googleusercontent.com/d/1vQj6l3R15GzP_g9F7V-gAnLgq6I2e6G7" alt="İkra & Münür" class="couple-img" id="couplePhoto">
+        
+        <div class="names">İkra & Münür</div>
+        
+        <p class="invitation-text">
+            "Hayatımızın bu en özel ve anlamlı gününde, geleceğe doğru ilk adımı atarken siz değerli dostlarımızı da aramızda görmekten mutluluk duyarız."
+        </p>
+
+        <!-- Canlı Geri Sayım Sayacı -->
+        <div class="countdown-container">
+            <div class="countdown-box"><span class="countdown-number" id="days">00</span><span class="countdown-label">Gün</span></div>
+            <div class="countdown-box"><span class="countdown-number" id="hours">00</span><span class="countdown-label">Saat</span></div>
+            <div class="countdown-box"><span class="countdown-number" id="minutes">00</span><span class="countdown-label">Dk</span></div>
+            <div class="countdown-box"><span class="countdown-number" id="seconds">00</span><span class="countdown-label">Sn</span></div>
+        </div>
+
+        <!-- Bilgi Kartı -->
+        <div class="details-card">
+            <div class="details-title">Nişan Töreni Bilgileri</div>
+            <p class="details-p"><strong>Tarih:</strong> 16 Ağustos 2026 Pazar</p>
+            <p class="details-p"><strong>Saat:</strong> 20:00</p>
+        </div>
+
+        <!-- Google Haritalar Yol Tarifi Butonu -->
+        <a href="https://maps.app.goo.gl/1aURKsjCMhomupXX7" target="_blank" class="map-btn">
+            📍 Yol Tarifi Al / Konum Gör
+        </a>
+    </div>
+
+    <!-- =========================================
+         JAVASCRIPT KONTROLLERİ (MÜZİK & SAYAÇ)
+         ========================================= -->
+    <script>
+        // 1. ZARF AÇILMA, MÜZİK BAŞLATMA VE PÜRÜZSÜZ KAYDIRMA SİHRİ
+        function startEverything() {
+            var envelope = document.getElementById("envelope");
+            var audio = document.getElementById("myMusic");
+            var button = document.getElementById("openBtn");
+
+            // Butona tıklandığı an tarayıcı izni koparılır ve müzik kesin olarak başlar
+            audio.volume = 0.7;
+            audio.play().catch(function(error) {
+                console.log("Müzik başlatılamadı:", error);
+            });
+
+            // Zarf animasyonu tetiklenir
+            envelope.classList.add("open");
+            button.style.opacity = "0.5";
+            button.innerText = "Açılıyor... ✨";
+
+            // Zarf açıldıktan 1.6 saniye sonra otomatik olarak alt sayfaya kaydırır
+            setTimeout(function() {
+                document.getElementById("detailsPage").scrollIntoView({ behavior: 'smooth' });
+            }, 1600);
+        }
+
+        // 2. KESİN VE HATASIZ GERİ SAYIM SAYACI SİSTEMİ
+        // Hedef Zaman: 16 Ağustos 2026 Saat 20:00:00
+        const targetDate = new Date("August 16, 2026 20:00:00").getTime();
+
+        const countdownInterval = setInterval(function() {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            if (difference < 0) {
+                clearInterval(countdownInterval);
+                document.getElementById("days").innerText = "00";
+                document.getElementById("hours").innerText = "00";
+                document.getElementById("minutes").innerText = "00";
+                document.getElementById("seconds").innerText = "00";
+                return;
+            }
+
+            const d = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const h = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = d < 10 ? "0" + d : d;
+            document.getElementById("hours").innerText = h < 10 ? "0" + h : h;
+            document.getElementById("minutes").innerText = m < 10 ? "0" + m : m;
+            document.getElementById("seconds").innerText = s < 10 ? "0" + s : s;
+        }, 1000);
+    </script>
+</body>
+</html>
